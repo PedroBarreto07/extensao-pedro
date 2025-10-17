@@ -1,0 +1,1 @@
+(async()=>{const {highlightEnabled=true} = await chrome.storage.local.get('highlightEnabled'); if(!highlightEnabled) return; for(const a of document.querySelectorAll('a[href]')){a.style.outline='2px solid #f97316'; a.style.borderRadius='4px';}})();

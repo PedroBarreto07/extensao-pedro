@@ -1,0 +1,1 @@
+Build gerado automaticamente para testes E2E

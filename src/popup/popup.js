@@ -1,0 +1,2 @@
+const timeEl = document.getElementById('time');const status = document.getElementById('status');
+document.getElementById('start').addEventListener('click', async()=>{const res = await chrome.runtime.sendMessage({type:'EXT_START'}); status.textContent = res.msg});document.getElementById('reset').addEventListener('click', async()=>{await chrome.runtime.sendMessage({type:'EXT_RESET'}); status.textContent='Resetado'});

@@ -1,0 +1,6 @@
+const DEFAULTS = { workMinutes: 25, breakMinutes: 5, phase: 'ocioso', endAt: null };
+async function getState(){return Object.assign({}, DEFAULTS, await chrome.storage.local.get(Object.keys(DEFAULTS)));}
+async function setState(partial){await chrome.storage.local.set(partial);return getState();}
+chrome.runtime.onInstalled.addListener(async()=>{await setState(DEFAULTS);console.log('Extensao Pedro instalada');});
+chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{(async()=>{const state = await getState(); if(msg.type==='EXT_START'){const endAt = Date.now() + (state.workMinutes*60*1000); await setState({phase:'foco', endAt}); await chrome.alarms.create('ext-finish',{when:endAt}); await chrome.action.setBadgeText({text:String(Math.ceil(state.workMinutes))}); sendResponse({ok:true,msg:'Iniciado'});} else if(msg.type==='EXT_RESET'){await setState({phase:'ocioso', endAt:null}); await chrome.alarms.clearAll(); await chrome.action.setBadgeText({text:''}); sendResponse({ok:true,msg:'Resetado'});} else if(msg.type==='EXT_GET'){sendResponse(await getState());}})(); return true;});
+chrome.alarms.onAlarm.addListener(()=>{/* noop for sample */});
